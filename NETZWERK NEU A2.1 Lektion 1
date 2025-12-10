@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Deutsch Vocab Lab — Restaurant (20)</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel: rgba(16,24,40,.75);
+      --card: rgba(255,255,255,.04);
+      --border: rgba(255,255,255,.10);
+      --text: #EAF0FF;
+      --muted:#98A7C8;
+      --a:#7C5CFF;
+      --g:#26D3A5;
+      --r:#FF5B7A;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 20px;
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 520px at 95% 0%, rgba(38,211,165,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), #04060c);
+      padding: 22px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .app{
+      width:min(1180px,100%);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px){
+      .app{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    header{
+      padding:18px 18px 14px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      gap:14px;
+      justify-content:space-between;
+      align-items:flex-start;
+    }
+    h1{ margin:0; font-size:18px; letter-spacing:.2px; }
+    .sub{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .chip{
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      border-radius: 999px;
+      padding:6px 10px;
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .chip b{ color: var(--text); }
+
+    .tabs{
+      padding: 12px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(255,255,255,.07); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.active{
+      background: rgba(124,92,255,.22);
+      border-color: rgba(124,92,255,.60);
+    }
+    .btn.good{ background: rgba(38,211,165,.14); border-color: rgba(38,211,165,.6); }
+    .btn.bad{ background: rgba(255,91,122,.12); border-color: rgba(255,91,122,.6); }
+    .btn.primary{ background: rgba(124,92,255,.24); border-color: rgba(124,92,255,.65); }
+
+    .content{
+      padding: 18px;
+      display:grid;
+      gap: 14px;
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .titleRow{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom: 10px;
+    }
+    .titleRow .t{
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .grid2{
+      display:grid;
+      gap:10px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 540px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+
+    .item{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      cursor:pointer;
+      user-select:none;
+      transition: background .2s ease, border-color .2s ease;
+      min-height: 44px;
+    }
+    .item:hover{ background: rgba(255,255,255,.06); }
+    .item.sel{
+      border-color: rgba(124,92,255,.72);
+      background: rgba(124,92,255,.14);
+    }
+    .item.done{
+      border-color: rgba(38,211,165,.72);
+      background: rgba(38,211,165,.12);
+      cursor:default;
+      opacity: .98;
+    }
+    .tag{
+      font-size:11px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: rgba(0,0,0,.14);
+      white-space:nowrap;
+    }
+
+    .bigWord{
+      font-size: 26px;
+      font-weight: 950;
+      letter-spacing: .2px;
+      line-height:1.08;
+    }
+
+    textarea, input{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      padding: 12px 12px;
+      outline:none;
+      font-size: 14px;
+      line-height:1.35;
+    }
+    textarea{ min-height: 98px; resize: vertical; }
+
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+    .score{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 12px;
+      display:grid;
+      gap:8px;
+    }
+    .bar{
+      height:10px;
+      border-radius: 999px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(38,211,165,.72), rgba(124,92,255,.76));
+      transition: width .25s ease;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(9,12,22,.86);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show{ opacity:1; transform: translateX(-50%) translateY(-2px); }
+
+    .list{
+      max-height: 720px;
+      overflow:auto;
+      padding-right: 4px;
+    }
+    .miniItem{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 12px;
+      display:grid;
+      gap:6px;
+      cursor:pointer;
+    }
+    .miniTop{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .miniWord{ font-weight: 950; }
+    .miniMean{ color: rgba(234,240,255,.92); font-size: 14px; }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+      font-size: 11px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      padding:2px 6px;
+      border-radius: 8px;
+      color: rgba(234,240,255,.9);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- LEFT -->
+    <section class="panel">
+      <header>
+        <div>
+          <h1>🎯 Deutsch Vocab Lab — Restaurant (20)</h1>
+          <div class="sub">
+            1) Nối tranh ↔ từ (Nomen) • 2) Nối Nomen ↔ Verb/Adj • 3) Sáng tạo + Thu âm + GPT chấm phát âm (online).<br/>
+            Tip: Click từ bên phải để copy vào ô đặt câu. Phím: <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip">Đúng: <b id="ok">0</b></span>
+          <span class="chip">Sai: <b id="bad">0</b></span>
+          <span class="chip">Chuỗi: <b id="streak">0</b></span>
+          <span class="chip">Progress: <b id="prog">0%</b></span>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="btn active" id="tab1">1) Nối tranh</button>
+        <button class="btn" id="tab2">2) Nomen–Verb</button>
+        <button class="btn" id="tab3">3) Sáng tạo + Thu âm</button>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+
+      <div class="content" id="view"></div>
+    </section>
+
+    <!-- RIGHT -->
+    <aside class="panel">
+      <header>
+        <div>
+          <h1>📚 Bộ 20 từ</h1>
+          <div class="sub">Click để copy tiếng Đức. Dùng nhanh khi đặt câu.</div>
+        </div>
+        <span class="tag" id="copyState">Ready</span>
+      </header>
+
+      <div class="content">
+        <input id="search" placeholder="Tìm… ví dụ: Rechnung, reservieren, verboten"/>
+        <div class="list" id="list"></div>
+
+        <div class="card">
+          <div class="titleRow">
+            <div>
+              <div class="t">🔧 CONFIG (chấm GPT online)</div>
+              <div class="hint">
+                Web tĩnh không được để API key. Bạn cần backend online.<br/>
+                Điền URL backend của bạn vào 2 dòng dưới:
+              </div>
+            </div>
+            <span class="tag">Safe</span>
+          </div>
+          <div class="hint">
+            • <b>GRADE_TEXT_URL</b>: chấm câu viết (JSON)<br/>
+            • <b>GRADE_SPEAK_URL</b>: chấm phát âm (audio → STT → GPT)<br/>
+          </div>
+          <div style="margin-top:10px" class="hint">
+            <span class="kbd">Trong code</span>: tìm “CONFIG” và sửa 2 biến URL.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">OK</div>
+
+<script>
+/* =========================
+   CONFIG: điền link backend
+   ========================= */
+// 1) Chấm câu viết:
+const GRADE_TEXT_URL  = ""; // ví dụ: "https://your-backend.onrender.com/api/grade"
+// 2) Chấm phát âm (audio):
+const GRADE_SPEAK_URL = ""; // ví dụ: "https://your-backend.onrender.com/api/grade-speaking"
+
+/* =========================
+   DATA
+   ========================= */
+const NOMEN = [
+  {de:"die Speisekarte", vi:"thực đơn", pic:"🍽️"},
+  {de:"die Rechnung", vi:"hóa đơn", pic:"🧾"},
+  {de:"der Eingang", vi:"lối vào", pic:"🚪"},
+  {de:"die Rezeption", vi:"quầy lễ tân/tiếp tân", pic:"🛎️"},
+  {de:"der Platz", vi:"chỗ ngồi", pic:"💺"},
+  {de:"die Reservierung", vi:"việc đặt chỗ", pic:"📅"},
+  {de:"der Kellner", vi:"bồi bàn", pic:"🤵"},
+  {de:"das Restaurant", vi:"nhà hàng", pic:"🏠🍴"},
+  {de:"das Licht", vi:"ánh sáng", pic:"💡"},
+  {de:"das Handy", vi:"điện thoại", pic:"📱"},
+];
+
+const VERBEN = [
+  {de:"bestellen", vi:"gọi món/đặt món"},
+  {de:"bezahlen", vi:"trả tiền"},
+  {de:"reservieren", vi:"đặt chỗ"},
+  {de:"suchen", vi:"tìm"},
+  {de:"brauchen", vi:"cần"},
+  {de:"helfen", vi:"giúp"},
+  {de:"mitbringen", vi:"mang theo"},
+  {de:"dürfen", vi:"được phép"},
+];
+
+const ADJ = [
+  {de:"verboten", vi:"bị cấm"},
+  {de:"sofort", vi:"ngay lập tức"},
+];
+
+const ALL = [
+  ...NOMEN.map(x=>({...x,type:"Nomen"})),
+  ...VERBEN.map(x=>({...x,type:"Verb"})),
+  ...ADJ.map(x=>({...x,type:"Adj/Adv"})),
+];
+
+// Verbindung (collocation) — chọn cặp “dễ dùng”
+const PAIRS = [
+  {n:"die Speisekarte", v:"brauchen", example:"Ich brauche die Speisekarte, bitte."},
+  {n:"die Rechnung", v:"bezahlen", example:"Ich möchte bezahlen. Die Rechnung, bitte."},
+  {n:"der Platz", v:"reservieren", example:"Wir möchten einen Platz reservieren."},
+  {n:"die Reservierung", v:"reservieren", example:"Wir haben eine Reservierung."},
+  {n:"der Kellner", v:"helfen", example:"Können Sie mir helfen?"},
+  {n:"das Restaurant", v:"bestellen", example:"Im Restaurant bestellen wir Essen."},
+  {n:"der Eingang", v:"suchen", example:"Ich suche den Eingang."},
+  {n:"das Handy", v:"dürfen", example:"Darf ich mein Handy benutzen?"},
+  {n:"das Handy", v:"verboten", example:"Handy ist hier verboten."},
+  {n:"das Licht", v:"sofort", example:"Bitte das Licht sofort an!"},
+];
+
+/* =========================
+   STATE + HELPERS
+   ========================= */
+const $ = (id)=>document.getElementById(id);
+const view = $("view");
+const toast = $("toast");
+
+const state = {
+  ok:0, bad:0, streak:0,
+  tab:1,
+  // tab1:
+  pic:{ round:[], selPic:null, selWord:null, done:new Set() },
+  // tab2:
+  nv:{ round:[], selL:null, selR:null, done:new Set(), lastExample:"" },
+  // tab3:
+  creative:{ pick:null },
+  rec:{ recorder:null, chunks:[], blob:null, stream:null }
+};
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"), 900);
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function bumpScore(isOk){
+  if(isOk){
+    state.ok++; state.streak++;
+  }else{
+    state.bad++; state.streak=0;
+  }
+  updateTop();
+}
+
+function updateTop(){
+  $("ok").textContent = state.ok;
+  $("bad").textContent = state.bad;
+  $("streak").textContent = state.streak;
+
+  // progress: dựa trên số “done” ở tab hiện tại
+  let pct = 0;
+  if(state.tab===1){
+    const total = state.pic.round.length || 1;
+    const donePairs = state.pic.done.size/2;
+    pct = Math.round((donePairs/total)*100);
+  }else if(state.tab===2){
+    const total = state.nv.round.length || 1;
+    const donePairs = state.nv.done.size/2;
+    pct = Math.round((donePairs/total)*100);
+  }else{
+    pct = 0;
+  }
+  $("prog").textContent = pct + "%";
+}
+
+/* =========================
+   RIGHT LIST
+   ========================= */
+function renderList(filter=""){
+  const q = filter.trim().toLowerCase();
+  const list = $("list");
+  list.innerHTML = "";
+
+  const items = ALL.filter(x=>{
+    if(!q) return true;
+    return x.de.toLowerCase().includes(q) || x.vi.toLowerCase().includes(q) || x.type.toLowerCase().includes(q);
+  });
+
+  items.forEach(item=>{
+    const el = document.createElement("div");
+    el.className="miniItem";
+    el.innerHTML = `
+      <div class="miniTop">
+        <div>
+          <div class="miniWord">${item.de}</div>
+          <div class="hint">${item.type}</div>
+        </div>
+        <span class="tag">Copy</span>
+      </div>
+      <div class="miniMean">${item.vi}</div>
+    `;
+    el.onclick = async ()=>{
+      await navigator.clipboard.writeText(item.de);
+      $("copyState").textContent="Copied ✓";
+      showToast("Đã copy: " + item.de);
+      setTimeout(()=>$("copyState").textContent="Ready", 900);
+    };
+    list.appendChild(el);
+  });
+}
+
+/* =========================
+   TAB 1: Picture ↔ Word
+   ========================= */
+function setupPicRound(){
+  state.pic.round = shuffle(NOMEN); // full 10
+  state.pic.done = new Set();
+  state.pic.selPic = null;
+  state.pic.selWord = null;
+}
+
+function renderTab1(){
+  if(state.pic.round.length===0) setupPicRound();
+
+  const round = state.pic.round;
+  const pics = round.map(x=>x.pic);
+  const words = shuffle(round.map(x=>x.de));
+  const map = new Map(round.map(x=>[x.pic, x.de]));
+
+  view.innerHTML = `
+    <div class="card">
+      <div class="titleRow">
+        <div>
+          <div class="t">1) Nối tranh ↔ từ (Nomen)</div>
+          <div class="hint">Bấm 1 emoji + 1 từ tiếng Đức để ghép. Ghép đúng sẽ chuyển xanh.</div>
+        </div>
+        <span class="tag">10 pairs</span>
+      </div>
+      <div class="grid2">
+        <div class="card" id="pics"></div>
+        <div class="card" id="words"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="newRound1">Vòng mới</button>
+      </div>
+    </div>
+  `;
+
+  const picsBox = $("pics");
+  const wordsBox = $("words");
+
+  pics.forEach(p=>{
+    const el = document.createElement("div");
+    el.className="item";
+    if(state.pic.done.has(p)) el.classList.add("done");
+    if(state.pic.selPic===p) el.classList.add("sel");
+    el.innerHTML = `<span style="font-size:22px">${p}</span><span class="tag">Bild</span>`;
+    el.onclick = ()=>{
+      if(state.pic.done.has(p)) return;
+      state.pic.selPic = (state.pic.selPic===p) ? null : p;
+      tryMatchPic(map);
+      renderTab1();
+      updateTop();
+    };
+    picsBox.appendChild(el);
+  });
+
+  words.forEach(w=>{
+    const el = document.createElement("div");
+    el.className="item";
+    if(state.pic.done.has(w)) el.classList.add("done");
+    if(state.pic.selWord===w) el.classList.add("sel");
+    el.innerHTML = `<span>${w}</span><span class="tag">Wort</span>`;
+    el.onclick = ()=>{
+      if(state.pic.done.has(w)) return;
+      state.pic.selWord = (state.pic.selWord===w) ? null : w;
+      tryMatchPic(map);
+      renderTab1();
+      updateTop();
+    };
+    wordsBox.appendChild(el);
+  });
+
+  $("newRound1").onclick = ()=>{ setupPicRound(); renderTab1(); updateTop(); };
+}
+
+function tryMatchPic(map){
+  const p = state.pic.selPic;
+  const w = state.pic.selWord;
+  if(!p || !w) return;
+
+  const ok = map.get(p) === w;
+  if(ok){
+    state.pic.done.add(p);
+    state.pic.done.add(w);
+    bumpScore(true);
+    showToast("✅ Đúng!");
+  }else{
+    bumpScore(false);
+    showToast("❌ Sai!");
+  }
+  state.pic.selPic = null;
+  state.pic.selWord = null;
+}
+
+/* =========================
+   TAB 2: Nomen ↔ Verb/Adj
+   ========================= */
+function setupNVRound(){
+  state.nv.round = shuffle(PAIRS).slice(0,8);
+  state.nv.done = new Set();
+  state.nv.selL = null;
+  state.nv.selR = null;
+  state.nv.lastExample = "";
+}
+
+function renderTab2(){
+  if(state.nv.round.length===0) setupNVRound();
+
+  const round = state.nv.round;
+  const left = round.map(x=>x.n);
+  const right = shuffle(round.map(x=>x.v));
+  const map = new Map(round.map(x=>[x.n, x.v]));
+  const exMap = new Map(round.map(x=>[x.n+"::"+x.v, x.example]));
+
+  view.innerHTML = `
+    <div class="card">
+      <div class="titleRow">
+        <div>
+          <div class="t">2) Nối Nomen ↔ Verb/Adj (Verbindung)</div>
+          <div class="hint">Ghép tổ hợp tự nhiên. Đúng sẽ hiện câu mẫu để bạn bắt chước.</div>
+        </div>
+        <span class="tag">8 pairs</span>
+      </div>
+
+      <div class="grid2">
+        <div class="card" id="L"></div>
+        <div class="card" id="R"></div>
+      </div>
+
+      <div class="card" id="exBox" style="margin-top:12px">
+        <div class="t" style="margin-bottom:6px">Câu mẫu</div>
+        <div class="hint" id="exText">${state.nv.lastExample || "Chưa có. Ghép đúng để xem câu mẫu."}</div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="newRound2">Vòng mới</button>
+      </div>
+    </div>
+  `;
+
+  const L = $("L");
+  const R = $("R");
+  const exText = $("exText");
+
+  left.forEach(n=>{
+    const el = document.createElement("div");
+    el.className="item";
+    if(state.nv.done.has(n)) el.classList.add("done");
+    if(state.nv.selL===n) el.classList.add("sel");
+    el.innerHTML = `<span>${n}</span><span class="tag">Nomen</span>`;
+    el.onclick = ()=>{
+      if(state.nv.done.has(n)) return;
+      state.nv.selL = (state.nv.selL===n) ? null : n;
+      const msg = tryMatchNV(map, exMap);
+      if(msg) state.nv.lastExample = msg;
+      renderTab2();
+      updateTop();
+    };
+    L.appendChild(el);
+  });
+
+  right.forEach(v=>{
+    const el = document.createElement("div");
+    el.className="item";
+    if(state.nv.done.has(v)) el.classList.add("done");
+    if(state.nv.selR===v) el.classList.add("sel");
+    el.innerHTML = `<span>${v}</span><span class="tag">Verb/Adj</span>`;
+    el.onclick = ()=>{
+      if(state.nv.done.has(v)) return;
+      state.nv.selR = (state.nv.selR===v) ? null : v;
+      const msg = tryMatchNV(map, exMap);
+      if(msg) state.nv.lastExample = msg;
+      renderTab2();
+      updateTop();
+    };
+    R.appendChild(el);
+  });
+
+  exText.textContent = state.nv.lastExample || "Chưa có. Ghép đúng để xem câu mẫu.";
+  $("newRound2").onclick = ()=>{ setupNVRound(); renderTab2(); updateTop(); };
+}
+
+function tryMatchNV(map, exMap){
+  const n = state.nv.selL;
+  const v = state.nv.selR;
+  if(!n || !v) return "";
+
+  const ok = map.get(n) === v;
+  let msg = "";
+  if(ok){
+    state.nv.done.add(n);
+    state.nv.done.add(v);
+    bumpScore(true);
+    msg = "✅ " + exMap.get(n+"::"+v);
+    showToast("✅ Đúng!");
+  }else{
+    bumpScore(false);
+    msg = "❌ Chưa đúng. Thử ghép khác.";
+    showToast("❌ Sai!");
+  }
+  state.nv.selL=null;
+  state.nv.selR=null;
+  return msg;
+}
+
+/* =========================
+   TAB 3: Creative + Recording + GPT
+   ========================= */
+function pickCreative(){
+  const n = shuffle(NOMEN)[0];
+  const v = shuffle(VERBEN)[0];
+  const a = shuffle(ADJ)[0];
+  return {n,v,a};
+}
+
+function renderTab3(){
+  state.creative.pick = pickCreative();
+  const pick = state.creative.pick;
+
+  view.innerHTML = `
+    <div class="card">
+      <div class="titleRow">
+        <div>
+          <div class="t">3) Bài sáng tạo + Thu âm + GPT chấm</div>
+          <div class="hint">
+            Bốc 3 thẻ → viết 1–2 câu tiếng Đức dùng đủ thẻ → thu âm → chấm “phát âm + độ trôi + lỗi từ” bằng GPT (online).
+          </div>
+        </div>
+        <span class="tag">A2–B1</span>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div class="t" style="margin-bottom:4px">🎲 Thẻ của bạn</div>
+            <div class="hint">Dùng đủ 3 thẻ trong câu.</div>
+          </div>
+          <button class="btn" id="reroll">Bốc lại</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span class="tag">Nomen: <b>${pick.n.de}</b></span>
+          <span class="tag">Verb: <b>${pick.v.de}</b></span>
+          <span class="tag">Adj/Adv: <b>${pick.a.de}</b></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="t" style="margin-bottom:6px">✍️ Đặt câu (gõ text)</div>
+        <textarea id="sentence" placeholder="Ví dụ: Ich möchte sofort bezahlen. Die Rechnung, bitte."></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn good" id="localGrade">Chấm nhanh (Local)</button>
+          <button class="btn primary" id="gptText">Chấm GPT (câu viết)</button>
+          <button class="btn" id="clear">Xoá</button>
+        </div>
+
+        <div class="score" style="margin-top:10px">
+          <div class="row" style="justify-content:space-between">
+            <div class="t">Kết quả</div>
+            <span class="tag" id="modeTag">Mode: Local</span>
+          </div>
+          <div class="hint" id="fb">Viết câu rồi bấm “Chấm”.</div>
+          <div class="row" style="justify-content:space-between; align-items:center">
+            <div style="flex:1">
+              <div class="bar"><div id="bar"></div></div>
+            </div>
+            <span class="tag" id="scoreNum">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="titleRow">
+          <div>
+            <div class="t">🎙️ Thu âm</div>
+            <div class="hint">Start → nói 5–15s → Stop để nghe lại. Sau đó bấm “Chấm phát âm GPT”.</div>
+          </div>
+          <span class="tag" id="recTag">Mic</span>
+        </div>
+
+        <div class="row">
+          <button class="btn good" id="recStart">Start</button>
+          <button class="btn bad" id="recStop" disabled>Stop</button>
+          <button class="btn primary" id="gptSpeak">Chấm phát âm GPT (audio)</button>
+        </div>
+
+        <audio id="audio" controls style="width:100%; margin-top:10px;"></audio>
+        <div class="hint" id="speakHint" style="margin-top:10px">
+          Lưu ý: Chấm phát âm chuẩn cần backend: audio → Speech-to-Text → GPT.
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Handlers
+  $("reroll").onclick = ()=>renderTab3();
+
+  $("clear").onclick = ()=>{
+    $("sentence").value = "";
+    setScore(null, ["Viết câu rồi bấm “Chấm”."], "Local");
+  };
+
+  $("localGrade").onclick = ()=>{
+    const s = $("sentence").value.trim();
+    const targets = [pick.n.de, pick.v.de, pick.a.de];
+    const r = localGrade(s, targets);
+    setScore(r.score, r.lines, "Local");
+  };
+
+  $("gptText").onclick = async ()=>{
+    const s = $("sentence").value.trim();
+    const target = `${pick.n.de}, ${pick.v.de}, ${pick.a.de}`;
+    if(!s){ setScore(null, ["Bạn chưa viết câu."], "GPT"); return; }
+    if(!GRADE_TEXT_URL){
+      setScore(null, [
+        "Bạn chưa cấu hình GRADE_TEXT_URL.",
+        "Hãy deploy backend rồi dán URL vào CONFIG trong code."
+      ], "GPT");
+      return;
+    }
+    setScore(null, ["Đang chấm bằng GPT…"], "GPT");
+    try{
+      const res = await fetch(GRADE_TEXT_URL, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ sentence: s, target, level:"A2", topic:"restaurant" })
+      });
+      const data = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(data?.error || "Backend error");
+      const lines = [
+        `Điểm: ${data.score}/100`,
+        ...(data.feedback || []),
+        data.corrected ? ("Gợi ý sửa: " + data.corrected) : ""
+      ].filter(Boolean);
+      setScore(data.score ?? null, lines, "GPT");
+    }catch(e){
+      setScore(null, ["Lỗi: " + String(e.message || e)], "GPT");
+    }
+  };
+
+  // Recording
+  $("recStart").onclick = startRec;
+  $("recStop").onclick  = stopRec;
+
+  // GPT Speak (audio)
+  $("gptSpeak").onclick = async ()=>{
+    const s = $("sentence").value.trim();
+    if(!state.rec.blob){
+      setScore(null, ["Bạn chưa có audio. Hãy thu âm trước."], "GPT-Speak");
+      return;
+    }
+    if(!GRADE_SPEAK_URL){
+      setScore(null, [
+        "Bạn chưa cấu hình GRADE_SPEAK_URL.",
+        "Backend cần endpoint nhận audio để chấm phát âm."
+      ], "GPT-Speak");
+      return;
+    }
+
+    const pick = state.creative.pick;
+    const target = `${pick.n.de}, ${pick.v.de}, ${pick.a.de}`;
+
+    setScore(null, ["Đang gửi audio… (speech-to-text + chấm)"], "GPT-Speak");
+
+    try{
+      const fd = new FormData();
+      fd.append("audio", state.rec.blob, "recording.webm");
+      fd.append("sentence_hint", s || ""); // câu bạn viết (gợi ý), có thể để rỗng
+      fd.append("target", target);
+      fd.append("level", "A2");
+      fd.append("topic", "restaurant");
+
+      const res = await fetch(GRADE_SPEAK_URL, { method:"POST", body: fd });
+      const data = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(data?.error || "Backend error");
+
+      const lines = [
+        data.transcript ? ("Bạn đã nói (transcript): " + data.transcript) : "",
+        `Điểm: ${data.score}/100`,
+        ...(data.feedback || []),
+        data.corrected ? ("Câu gợi ý chuẩn: " + data.corrected) : ""
+      ].filter(Boolean);
+
+      setScore(data.score ?? null, lines, "GPT-Speak");
+      showToast("✅ Đã chấm phát âm!");
+    }catch(e){
+      setScore(null, ["Lỗi: " + String(e.message || e)], "GPT-Speak");
+    }
+  };
+
+  // UI helpers
+  function setScore(score, lines, mode){
+    $("modeTag").textContent = "Mode: " + mode;
+    $("fb").innerHTML = lines.map(x=>"• " + escapeHtml(x)).join("<br/>");
+    $("scoreNum").textContent = (score==null) ? "—" : (score + "/100");
+    $("bar").style.width = (score==null) ? "0%" : (Math.max(0,Math.min(100,score)) + "%");
+  }
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (c)=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function localGrade(text, targets){
+  if(!text) return { score: 0, lines: ["Bạn chưa viết câu."] };
+
+  const lower = text.toLowerCase();
+  let score = 0;
+  const missing = targets.filter(t=>{
+    const key = t.toLowerCase().split("/")[0].trim();
+    return !lower.includes(key);
+  });
+
+  // dùng đủ thẻ
+  if(missing.length===0) score += 55;
+  else score += Math.max(0, 55 - missing.length*18);
+
+  // có dấu kết câu
+  if(/[.!?]$/.test(text.trim())) score += 10;
+
+  // có chủ ngữ
+  if(/\b(ich|wir|sie|er|du|ihr)\b/i.test(text)) score += 10;
+
+  // có động từ “quen”
+  if(/\b(möchte|will|brauche|bestelle|bezahle|reserviere|darf|dürfen|helfe|helfen|suche|suchen)\b/i.test(text)) score += 15;
+
+  // lịch sự
+  if(/\b(bitte)\b/i.test(text)) score += 5;
+
+  score = Math.min(100, score);
+
+  const lines = [];
+  if(missing.length) lines.push("Thiếu thẻ: " + missing.join(" / "));
+  lines.push(score>=80 ? "Rất ổn: câu rõ và đúng hướng A2/B1." : "Ổn, nhưng hãy viết 1–2 câu ngắn và dùng đủ thẻ.");
+  lines.push("Tip: Dùng mẫu: “Ich möchte …, bitte.” / “Wir haben eine Reservierung.” / “Die Rechnung, bitte.”");
+  return { score, lines };
+}
+
+/* =========================
+   Recording
+   ========================= */
+async function startRec(){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    state.rec.stream = stream;
+    state.rec.chunks = [];
+    state.rec.blob = null;
+
+    const recorder = new MediaRecorder(stream);
+    state.rec.recorder = recorder;
+
+    recorder.ondataavailable = (e)=> state.rec.chunks.push(e.data);
+    recorder.onstop = ()=>{
+      const blob = new Blob(state.rec.chunks, { type:"audio/webm" });
+      state.rec.blob = blob;
+      const url = URL.createObjectURL(blob);
+      const audio = $("audio");
+      if(audio) audio.src = url;
+      stream.getTracks().forEach(t=>t.stop());
+      showToast("🎙️ Đã thu âm!");
+    };
+
+    recorder.start();
+    $("recStart").disabled = true;
+    $("recStop").disabled = false;
+    $("recTag").textContent = "Recording…";
+  }catch(e){
+    showToast("Không mở được micro. Hãy cấp quyền micro.");
+  }
+}
+
+function stopRec(){
+  const r = state.rec.recorder;
+  if(r && r.state !== "inactive") r.stop();
+  $("recStart").disabled = false;
+  $("recStop").disabled = true;
+  $("recTag").textContent = "Mic";
+}
+
+/* =========================
+   Tabs
+   ========================= */
+function setTab(n){
+  state.tab = n;
+  $("tab1").classList.toggle("active", n===1);
+  $("tab2").classList.toggle("active", n===2);
+  $("tab3").classList.toggle("active", n===3);
+
+  if(n===1) renderTab1();
+  if(n===2) renderTab2();
+  if(n===3) renderTab3();
+
+  updateTop();
+}
+
+$("tab1").onclick = ()=>setTab(1);
+$("tab2").onclick = ()=>setTab(2);
+$("tab3").onclick = ()=>setTab(3);
+
+$("reset").onclick = ()=>{
+  state.ok=0; state.bad=0; state.streak=0;
+  state.pic.round=[]; state.nv.round=[];
+  state.pic.done=new Set(); state.nv.done=new Set();
+  showToast("Reset ✓");
+  setTab(state.tab);
+};
+
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="1") setTab(1);
+  if(e.key==="2") setTab(2);
+  if(e.key==="3") setTab(3);
+});
+
+$("search").addEventListener("input",(e)=>renderList(e.target.value));
+
+/* =========================
+   Init
+   ========================= */
+renderList();
+setTab(1);
+</script>
+</body>
+</html>
